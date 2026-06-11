@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Caesar Cipher Toolkit</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="overlay active">
+        <div class="glass-card login-card">
+            <h1>Unlock Cipher Pro</h1>
+            <p>Enter password to access advanced tools</p>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="Password (admin123)">
+                <button id="login-btn" class="btn primary-btn">Enter</button>
+            </div>
+            <p id="login-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- Main App Wrapper -->
+    <div id="app-wrapper" class="hidden">
+        
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <span class="gradient-text">Caesar</span> Cipher Pro
+            </div>
+            <div class="header-controls">
+                <div class="nav-dots">
+                    <span class="dot active" data-target="0"></span>
+                    <span class="dot" data-target="1"></span>
+                    <span class="dot" data-target="2"></span>
+                </div>
+                <button id="theme-toggle" class="btn icon-btn">☀️</button>
+            </div>
+        </header>
+
+        <!-- Horizontal Scroll Container -->
+        <main class="scroll-container">
+            
+            <!-- Page 1: Real-time Cipher -->
+            <section class="page" id="page-1">
+                <div class="page-content dual-col">
+                    <div class="glass-card main-panel">
+                        <h2>Real-Time Cipher</h2>
+                        
+                        <div class="controls">
+                            <div class="control-item">
+                                <label>Mode</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="mode-toggle">
+                                    <label for="mode-toggle" class="toggle-label">
+                                        <span class="toggle-text on">Encrypt</span>
+                                        <span class="toggle-text off">Decrypt</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="control-item">
+                                <label>Shift Key</label>
+                                <input type="number" id="shift-input" value="3" class="stylish-input number-input">
+                            </div>
+                        </div>
+
+                        <div class="io-container">
+                            <div class="input-box">
+                                <label>Input</label>
+                                <textarea id="text-input" placeholder="Type your message here..." class="stylish-textarea"></textarea>
+                            </div>
+                            
+                            <div class="arrow-divider">↓</div>
+
+                            <div class="input-box">
+                                <div class="box-header">
+                                    <label>Output</label>
+                                    <button id="copy-btn" class="btn sm-btn">Copy</button>
+                                </div>
+                                <textarea id="text-output" readonly placeholder="Result will appear here..." class="stylish-textarea readonly-textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card side-panel">
+                        <h2>Interactive Wheel</h2>
+                        <div class="wheel-container">
+                            <div class="outer-wheel" id="outer-wheel"></div>
+                            <div class="inner-wheel" id="inner-wheel"></div>
+                        </div>
+                        <p class="wheel-label">Current Shift: <span id="wheel-shift-val" class="gradient-text">3</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 2: Advanced Tools -->
+            <section class="page" id="page-2">
+                <div class="page-content">
+                    <div class="glass-card full-panel">
+                        <h2>Advanced Cryptanalysis</h2>
+                        <p class="subtitle">Brute Force & Frequency Analysis</p>
+
+                        <div class="analysis-grid">
+                            <div class="analysis-input">
+                                <textarea id="adv-input" placeholder="Paste unknown ciphertext here..." class="stylish-textarea large"></textarea>
+                                <div class="btn-group">
+                                    <button id="brute-force-btn" class="btn primary-btn w-100">Run Brute Force</button>
+                                    <button id="freq-analysis-btn" class="btn secondary-btn w-100">Frequency Analysis</button>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-output">
+                                <div id="adv-results" class="results-box">
+                                    <span class="placeholder-text">Analysis results will be displayed here.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 3: File Processing & History -->
+            <section class="page" id="page-3">
+                <div class="page-content dual-col">
+                    <div class="glass-card main-panel">
+                        <h2>File Processing</h2>
+                        <p>Process entire .txt files securely in your browser.</p>
+                        
+                        <div class="file-drop-zone" id="file-drop-zone">
+                            <p>Drag & Drop a .txt file here or</p>
+                            <input type="file" id="file-input" accept=".txt" class="hidden">
+                            <button id="browse-btn" class="btn secondary-btn">Browse File</button>
+                        </div>
+                        
+                        <div id="file-info" class="hidden">
+                            <p>Selected: <span id="file-name" class="gradient-text"></span></p>
+                            <button id="process-file-btn" class="btn primary-btn mt-1">Download Processed File</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card side-panel">
+                        <h2>Action Log</h2>
+                        <div class="history-log" id="history-log">
+                            <!-- Logs injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

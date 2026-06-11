@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+history.txt
+output_*.txt
+.DS_Store
